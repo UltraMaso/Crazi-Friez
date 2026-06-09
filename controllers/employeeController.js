@@ -1,8 +1,9 @@
 const Employee = require('../models/Employee');
 const jwt = require('jsonwebtoken');
+const { getJwtSecret } = require('../config/jwt');
 
 const generateToken = (id) =>
-  jwt.sign({ id, type: 'employee' }, process.env.JWT_SECRET, { expiresIn: '30d' });
+  jwt.sign({ id, type: 'employee' }, getJwtSecret(), { expiresIn: '30d' });
 
 // POST /api/employees/login
 exports.loginEmployee = async (req, res, next) => {

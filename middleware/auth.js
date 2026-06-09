@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const Customer = require('../models/Customer');
 const Employee = require('../models/Employee');
+const { getJwtSecret } = require('../config/jwt');
 
 exports.protect = async (req, res, next) => {
   try {
@@ -10,7 +11,7 @@ exports.protect = async (req, res, next) => {
     }
 
     const token = authHeader.split(' ')[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, getJwtSecret());
     if (decoded.type === 'employee') {
       req.employee = await Employee.findById(decoded.id);
       if (!req.employee) {
